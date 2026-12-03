@@ -36,16 +36,16 @@ const HomePage = () => {
       year--;
       month += 12;
     }
-    setAge(`${year} Year, ${month} month, ${day} days`);
+    setAge(`${year} Years ${month} months ${day} days`);
   }
 
   return (
     <>
       <section className="flex justify-center items-center min-h-screen">
 
-        <div className="flex flex-row gap-2 justify-center items-center bg-white/95 border border-gray-200 p-8 rounded-xl">
+        <div className="flex flex-row gap-6 justify-center items-center bg-white/95 border border-gray-200 p-8 rounded-xl">
 
-          <div className="flex flex-col gap-4 bg-white/90 rounded-xl p-8 border border-gray-200">
+          <div className="flex flex-col gap-4 bg-white rounded-xl p-8 border border-gray-200">
             <div className="p-2.5 w-11 bg-teal-100/60 rounded-lg">
               <CalendarDays className="text-teal-600" strokeWidth={2} />
             </div>
@@ -78,16 +78,24 @@ const HomePage = () => {
 
           </div>
 
-          <div className="flex flex-col gap-4 items-center bg-white/90 rounded-xl p-3 border border-gray-400">
-            <div className="flex flex-row">
-              <CalendarDays strokeWidth={1} />
-              <p className="">YOUR AGE SUMMARY</p>
+          <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-xl pl-6 pr-20 py-6 border border-gray-200">
+            
+            <div className="flex flex-row items-center gap-2">
+              <div className="p-2.5 w-11 bg-white/20 rounded-xl">
+                <CalendarDays className="" strokeWidth={1.5} />
+              </div>
+              <p className="font-bold text-sm">YOUR AGE SUMMARY</p>
             </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-3xl font-bold">Discover your exact age</p>
+              <p className="w-110 text-xs text-white/90 wrap-break-word">Enter your date of birth to explore your age, total days lived, and upcoming birthday.</p>
+            </div>
+            
             {age && (
               <div className="mt-3">
-                <p className="font-bold text-slate-700">
-                  Your Age:{" "}
-                  <span className="text-rose-700">{age}</span>
+                <p className="">Your exact age is</p>
+                <p className="font-bold">
+                  {age}
                 </p>
               </div>
             )}
