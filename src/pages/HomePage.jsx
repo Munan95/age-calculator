@@ -40,38 +40,48 @@ const HomePage = () => {
 
   return (
     <>
-      <section className="flex justify-center items-center min-h-screen bg-black/5">
+      <section className="flex justify-center items-center min-h-screen">
 
-        <div className="flex flex-col gap-4 items-center bg-white rounded-xl p-10">
-          <p className="text-4xl text-emerald-600">Age calculator</p>
+        <div className="flex flex-row gap-2 justify-center items-center bg-black/5 border border-gray-400 p-3">
 
-          <div className="flex flex-row justify-center items-center gap-2">
-            <p className="text-sm text-slate-700">
-              Select Your Birth Year:
-            </p>
-            <input
-              value={birtday}
-              onChange={(e) => setBirthday(e.target.value)}
-              type="date"
-              className="p-1.5 border border-gray-200"
-            />
+          <div className="flex flex-col gap-4 items-center bg-black/10 rounded-xl p-3 border border-gray-400">
+            <p className="text-4xl text-emerald-600">Age calculator</p>
+
+            <div className="flex flex-row justify-center items-center gap-2">
+              <p className="text-sm text-slate-700">
+                Select Your Birth Year:
+              </p>
+              <input
+                value={birtday}
+                onChange={(e) => setBirthday(e.target.value)}
+                type="date"
+                className="p-1.5 border border-gray-200"
+              />
+            </div>
+
+            <button
+              onClick={calculateAge}
+              className="bg-emerald-50/40 p-2 border border-emerald-300 text-emerald-700 rounded-[10px] mt-2"
+            >
+              Calculate Age
+            </button>
+
           </div>
 
-          <button
-            onClick={calculateAge}
-            className="bg-emerald-50/40 p-2 border border-emerald-300 text-emerald-700 rounded-[10px] mt-2"
-          >
-            Calculate Age
-          </button>
-
-          {age && (
-            <div className="mt-3">
-              <p className="font-bold text-slate-700">
-                Your Age:{" "}
-                <span className="text-rose-700">{age}</span>
-              </p>
+          <div className="flex flex-col gap-4 items-center bg-black/10 rounded-xl p-3 border border-gray-400">
+            <div className="">
+              <p className="">YOUR AGE SUMMARY</p>
             </div>
-          )}
+            {age && (
+              <div className="mt-3">
+                <p className="font-bold text-slate-700">
+                  Your Age:{" "}
+                  <span className="text-rose-700">{age}</span>
+                </p>
+              </div>
+            )}
+          </div>
+
         </div>
 
       </section>
