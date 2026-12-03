@@ -42,21 +42,47 @@ const HomePage = () => {
     <>
       <section className="flex justify-center items-center min-h-screen">
 
-        <div className="flex flex-row gap-2 justify-center items-center bg-black/5 border border-gray-400 p-3">
+        <div className="flex flex-row gap-2 justify-center items-center bg-white/95 border border-gray-400 p-3 rounded-xl">
 
-          <div className="flex flex-col gap-4 items-center bg-black/10 rounded-xl p-3 border border-gray-400">
-            <p className="text-4xl text-emerald-600">Age calculator</p>
+          <div className="flex flex-col gap-4 bg-white/90 rounded-xl p-8 border border-gray-400">
+            <p className="text-4xl text-slate-800">Age calculator</p>
+            <p className="text-sm text-slate-600">Enter your date details below to calculate your exact age.</p>
 
-            <div className="flex flex-row justify-center items-center gap-2">
-              <p className="text-sm text-slate-700">
-                Select Your Birth Year:
+            <div className="flex flex-col gap-2">
+              <p className="text-sm font-semibold text-slate-700">
+                Date of Birth
               </p>
+              <div className="relative flex items-center">
+                <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width="20" 
+                height="20" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                stroke-width="1" 
+                stroke-linecap="round" 
+                stroke-linejoin="round" 
+                class="pointer-events-none absolute left-3 text-gray-500"
+              >
+                <path d="M8 2v3"/>
+                <path d="M16 2v3"/>
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M8 13h.01"/>
+                <path d="M12 13h.01"/>
+                <path d="M16 13h.01"/>
+                <path d="M8 17h.01"/>
+                <path d="M12 17h.01"/>
+                <path d="M16 17h.01"/>
+              </svg>
               <input
                 value={birtday}
                 onChange={(e) => setBirthday(e.target.value)}
                 type="date"
-                className="p-1.5 border border-gray-200"
+                className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-11 pr-3 text-sm text-gray-700 outline-none transition-all focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
               />
+              </div>
             </div>
 
             <button
@@ -68,7 +94,7 @@ const HomePage = () => {
 
           </div>
 
-          <div className="flex flex-col gap-4 items-center bg-black/10 rounded-xl p-3 border border-gray-400">
+          <div className="flex flex-col gap-4 items-center bg-white/90 rounded-xl p-3 border border-gray-400">
             <div className="">
               <p className="">YOUR AGE SUMMARY</p>
             </div>
