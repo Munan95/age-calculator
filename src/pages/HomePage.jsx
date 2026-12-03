@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast, Bounce } from "react-toastify";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, CalendarCheck } from "lucide-react";
 
 const HomePage = () => {
   const [birtday, setBirthday] = useState("");
@@ -78,27 +78,51 @@ const HomePage = () => {
 
           </div>
 
-          <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-xl pl-6 pr-20 py-6 border border-gray-200">
-            
-            <div className="flex flex-row items-center gap-2">
-              <div className="p-2.5 w-11 bg-white/20 rounded-xl">
-                <CalendarDays className="" strokeWidth={1.5} />
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-xl pl-6 pr-20 py-6 border border-gray-200">
+
+              <div className="flex flex-row items-center gap-2">
+                <div className="p-2.5 w-11 bg-white/20 rounded-xl">
+                  <CalendarDays className="" strokeWidth={1.5} />
+                </div>
+                <p className="font-bold text-sm">YOUR AGE SUMMARY</p>
               </div>
-              <p className="font-bold text-sm">YOUR AGE SUMMARY</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="text-3xl font-bold">Discover your exact age</p>
-              <p className="w-110 text-xs text-white/90 wrap-break-word">Enter your date of birth to explore your age, total days lived, and upcoming birthday.</p>
-            </div>
-            
-            {age && (
-              <div className="mt-3">
-                <p className="">Your exact age is</p>
-                <p className="font-bold">
-                  {age}
-                </p>
+              <div className="flex flex-col gap-2">
+                <p className="text-3xl font-bold">Discover your exact age</p>
+                <p className="w-110 text-xs text-white/90 wrap-break-word">Enter your date of birth to explore your age, total days lived, and upcoming birthday.</p>
               </div>
-            )}
+
+              {age && (
+                <div className="mt-3">
+                  <p className="">Your exact age is</p>
+                  <p className="font-bold pt-1 pb-3">
+                    {age}
+                  </p>
+                  <div className="flex flex-row gap-1 items-center">
+                    <CalendarCheck className="text-white" size={18} strokeWidth={1.5} />
+                    <p className="text-xs">Calculated as of {new Date().toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="flex flex-row items-center justify-center gap-4">
+              <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-12 py-2 rounded-xl">
+                <p className="text-lg font-bold">0</p>
+                <p className="text-xs text-slate-700">Total Days</p>
+              </div>
+              <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-12 py-2 rounded-xl">
+                <p className="text-lg font-bold">0</p>
+                <p className="text-xs text-slate-700">Total Weeks</p>
+              </div>
+              <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-12 py-2 rounded-xl">
+                <p className="text-lg font-bold">0</p>
+                <p className="text-xs text-slate-700">Total Months</p>
+              </div>
+            </div>
           </div>
 
         </div>
