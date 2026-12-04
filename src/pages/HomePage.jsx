@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast, Bounce } from "react-toastify";
-import { CalendarDays, CalendarCheck } from "lucide-react";
+import { CalendarDays, CalendarCheck,CalendarClock } from "lucide-react";
 
 const Cake = ({ className = "" }) => {
   return (
@@ -31,6 +31,9 @@ const HomePage = () => {
   const [age, setAge] = useState("");
   const [nextBirthday, setNextBirthday] = useState("");
   const [daysLeft, setDaysLeft] = useState(null);
+  const [totalDays, setTotalDays] = useState(null);
+  const [totalWeeks, setTotalWeeks] = useState(null);
+  const [totalMonths, setTotalMonths] = useState(null);
 
   const calculateAge = () => {
     if (birthday === "") {
@@ -63,6 +66,26 @@ const HomePage = () => {
       month += 12;
     }
     setAge(`${year} Years ${month} months ${day} days`);
+
+    //Total days
+    const totalDays = Math.floor(
+      (today - birth) / (1000 * 60 * 60 * 24)
+    );
+    setTotalDays(totalDays);
+
+    // Total weeks
+    const totalWeeks = Math.floor(totalDays / 7);
+    setTotalWeeks(totalWeeks);
+
+    // Total months (calendar months)
+    let totalMonths =
+      (today.getFullYear() - birth.getFullYear()) * 12 +
+      (today.getMonth() - birth.getMonth());
+
+    if (today.getDate() < birth.getDate()) {
+      totalMonths--;
+    }
+    setTotalMonths(totalMonths);
 
     // Get this year's birthday
     let nextBirthday = new Date(
@@ -107,7 +130,7 @@ const HomePage = () => {
                   value={birthday}
                   onChange={(e) => setBirthday(e.target.value)}
                   type="date"
-                  className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-3 text-sm text-gray-700 outline-none transition-all focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                  className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-3 text-sm text-gray-700 outline-none transition-all focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
                 />
               </div>
               <p className="text-xs text-slate-600">Select your date of birth.</p>
@@ -115,16 +138,24 @@ const HomePage = () => {
 
             <button
               onClick={calculateAge}
-              className="flex items-center justify-center text-white bg-teal-700 hover:bg-teal-700/90 p-2 border rounded-[10px] mt-2"
+              className="flex items-center justify-center text-white bg-teal-700 hover:bg-teal-700/90 p-3 border rounded-[10px] mt-2"
             >
               <CalendarDays className="" size={20} strokeWidth={1.5} />
-              <span className="pl-2">Calculate Age</span>
+              <span className="pl-2 text-sm">Calculate Age</span>
+            </button>
+
+            <button
+              onClick={calculateAge}
+              className="flex items-center justify-center hover:bg-gray-100/60 p-3 border rounded-[10px] border-gray-300"
+            >
+              <CalendarDays className="" size={20} strokeWidth={1.5} />
+              <span className="pl-2 text-sm">Clear All</span>
             </button>
 
           </div>
 
-          <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-xl pl-6 pr-20 py-6 border border-gray-200">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-t-xl pl-6 pr-16 py-6 border border-gray-200">
 
               <div className="flex flex-row items-center gap-2">
                 <div className="p-2.5 w-11 bg-white/20 rounded-xl">
@@ -160,49 +191,63 @@ const HomePage = () => {
 
             </div>
 
-            <div className="flex flex-row items-center justify-center gap-4">
-              <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-12 py-2 rounded-xl">
-                <p className="text-lg font-bold">0</p>
-                <p className="text-xs text-slate-700">Total Days</p>
-              </div>
-              <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-12 py-2 rounded-xl">
-                <p className="text-lg font-bold">0</p>
-                <p className="text-xs text-slate-700">Total Weeks</p>
-              </div>
-              <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-12 py-2 rounded-xl">
-                <p className="text-lg font-bold">0</p>
-                <p className="text-xs text-slate-700">Total Months</p>
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-center gap-2 bg-teal-100/60 rounded-lg p-5">
-              <div className="flex flex-row gap-2">
-                <div className="bg-white/80 p-1.5 mb-1 rounded-lg">
-                  <Cake className="size-6 text-teal-600" />
+            {!age ? (
+              <div className="flex flex-col justify-center items-center gap-3 mt-12 mb-8">
+                <div className="bg-teal-100/60 p-3 rounded-xl">
+                  <CalendarClock className="text-teal-600" size={30} strokeWidth={1.5} />
                 </div>
-                <div className="flex flex-col gap-1">
-                  <p className="text-sm font-bold">Your Next Birthday</p>
-                  <p className="text-xs text-slate-700">
-                    {new Date(nextBirthday).toLocaleDateString("en-US", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-row gap-2 items-center ml-10">
-                <div className="bg-teal-500 p-2 rounded-lg">
-                  <p className="text-sm text-white font-bold">{daysLeft} days left</p>
-                </div>
-                <p className="text-xs text-slate-500">
-                  {new Date(nextBirthday).toLocaleDateString("en-US", {
-                    weekday: "long",
-                  })}
+                <div className="text-base font-bold mt-1">Your age details will appear here</div>
+                <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-slate-500 wrap-break-word">
+                  Select your birth date and calculate to see your complete age breakdown and birthday information.
                 </p>
               </div>
-            </div>
+              ) : (
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-row items-center justify-center gap-3">
+                  <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-9.25 py-3 ml-3 rounded-xl">
+                    <p className="text-xl font-bold">{totalDays}</p>
+                    <p className="text-xs text-slate-700">Total Days</p>
+                  </div>
+                  <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-9.25 py-3 rounded-xl">
+                    <p className="text-xl font-bold">{totalWeeks}</p>
+                    <p className="text-xs text-slate-700">Total Weeks</p>
+                  </div>
+                  <div className="flex flex-col gap-1 items-center bg-gray-50 border border-slate-200 px-9.25 py-3 mr-3 rounded-xl">
+                    <p className="text-xl font-bold">{totalMonths}</p>
+                    <p className="text-xs text-slate-700">Total Months</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-center gap-3 bg-teal-100/60 rounded-lg p-5">
+                  <div className="flex flex-row gap-2">
+                    <div className="bg-white/80 p-1.5 mb-1 rounded-lg">
+                      <Cake className="size-6 text-teal-600" />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <p className="text-sm font-bold">Your Next Birthday</p>
+                      <p className="text-xs text-slate-700">
+                        {new Date(nextBirthday).toLocaleDateString("en-US", {
+                          day: "numeric",
+                          month: "long",
+                          year: "numeric",
+                        })}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-row gap-2 items-center ml-10">
+                    <div className="bg-teal-500 p-2 rounded-lg">
+                      <p className="text-sm text-white font-bold">{daysLeft} days left</p>
+                    </div>
+                    <p className="text-xs text-slate-500">
+                      {new Date(nextBirthday).toLocaleDateString("en-US", {
+                        weekday: "long",
+                      })}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
           </div>
 
