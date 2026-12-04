@@ -107,53 +107,24 @@ const HomePage = () => {
     setDaysLeft(daysLeft);
   }
 
+  const reset = () => {
+    setBirthday("");
+    setAge("");
+    setNextBirthday("");
+    setDaysLeft(null);
+    setTotalDays(null);
+    setTotalWeeks(null);
+    setTotalMonths(null);
+  };
+
   return (
     <>
       <section className="flex justify-center items-center min-h-screen">
 
-        <div className="flex flex-row gap-6 justify-center items-center bg-white/95 border border-gray-200 p-8 rounded-xl">
+        {/* Main div */}
+        <div className="flex flex-row gap-6 justify-center items-center bg-gray-50/50 border border-gray-300 p-8 rounded-xl">
 
-          <div className="flex flex-col gap-4 bg-white rounded-xl p-8 border border-gray-200">
-            <div className="p-2.5 w-11 bg-teal-100/60 rounded-lg">
-              <CalendarDays className="text-teal-600" strokeWidth={2} />
-            </div>
-            <p className="text-4xl text-slate-800">Age calculator</p>
-            <p className="text-sm text-slate-600">Enter your date details below to calculate your exact age.</p>
-
-            <div className="flex flex-col gap-2">
-              <p className="text-sm font-semibold text-slate-700">
-                Date of Birth
-              </p>
-              <div className="relative flex items-center">
-                <CalendarDays className="absolute left-3 text-gray-500" size={18} strokeWidth={1.5} />
-                <input
-                  value={birthday}
-                  onChange={(e) => setBirthday(e.target.value)}
-                  type="date"
-                  className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-3 text-sm text-gray-700 outline-none transition-all focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
-                />
-              </div>
-              <p className="text-xs text-slate-600">Select your date of birth.</p>
-            </div>
-
-            <button
-              onClick={calculateAge}
-              className="flex items-center justify-center text-white bg-teal-700 hover:bg-teal-700/90 p-3 border rounded-[10px] mt-2"
-            >
-              <CalendarDays className="" size={20} strokeWidth={1.5} />
-              <span className="pl-2 text-sm">Calculate Age</span>
-            </button>
-
-            <button
-              onClick={calculateAge}
-              className="flex items-center justify-center hover:bg-gray-100/60 p-3 border rounded-[10px] border-gray-300"
-            >
-              <CalendarDays className="" size={20} strokeWidth={1.5} />
-              <span className="pl-2 text-sm">Clear All</span>
-            </button>
-
-          </div>
-
+          {/* Age Summary section */}
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-t-xl pl-6 pr-16 py-6 border border-gray-200">
 
@@ -248,6 +219,48 @@ const HomePage = () => {
                 </div>
               </div>
             )}
+
+          </div>
+          
+          {/* Age calculator section */}
+          <div className="flex flex-col gap-4 bg-gray-50 rounded-xl p-8 border border-gray-300">
+            <div className="p-2.5 w-11 bg-teal-100/60 rounded-lg">
+              <CalendarDays className="text-teal-600" strokeWidth={2} />
+            </div>
+            <p className="text-4xl text-slate-800">Age calculator</p>
+            <p className="text-sm text-slate-600">Enter your date details below to calculate your exact age.</p>
+
+            <div className="flex flex-col gap-2">
+              <p className="text-sm font-semibold text-slate-700">
+                Date of Birth
+              </p>
+              <div className="relative flex items-center">
+                <CalendarDays className="absolute left-3 text-gray-500" size={18} strokeWidth={1.5} />
+                <input
+                  value={birthday}
+                  onChange={(e) => setBirthday(e.target.value)}
+                  type="date"
+                  className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-3 text-sm text-gray-700 outline-none transition-all focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                />
+              </div>
+              <p className="text-xs text-slate-600">Select your date of birth.</p>
+            </div>
+
+            <button
+              onClick={calculateAge}
+              className="flex items-center justify-center text-white bg-teal-700 hover:bg-teal-700/90 p-3 border rounded-[10px] mt-2"
+            >
+              <CalendarDays className="" size={20} strokeWidth={1.5} />
+              <span className="pl-2 text-sm">Calculate Age</span>
+            </button>
+
+            <button
+              onClick={reset}
+              className="flex items-center justify-center hover:bg-gray-100/60 p-3 border rounded-[10px] border-gray-300"
+            >
+              <CalendarDays className="" size={20} strokeWidth={1.5} />
+              <span className="pl-2 text-sm">Clear All</span>
+            </button>
 
           </div>
 
