@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast, Bounce } from "react-toastify";
-import { CalendarDays, CalendarCheck,CalendarClock } from "lucide-react";
+import { CalendarDays, CalendarCheck,CalendarClock,RotateCcw } from "lucide-react";
 
 const Cake = ({ className = "" }) => {
   return (
@@ -126,10 +126,10 @@ const HomePage = () => {
 
           {/* Age Summary section */}
           <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-4 bg-teal-600 text-white/90 rounded-t-xl pl-6 pr-16 py-6 border border-gray-200">
+            <div className="flex flex-col gap-4 bg-linear-to-r from-sky-600 to-teal-600 text-white/90 rounded-t-xl pl-6 pr-16 py-6 border border-gray-200">
 
               <div className="flex flex-row items-center gap-2">
-                <div className="p-2.5 w-11 bg-white/20 rounded-xl">
+                <div className="p-2.25 w-10.25 bg-white/20 rounded-xl">
                   <CalendarDays className="" strokeWidth={1.5} />
                 </div>
                 <p className="font-bold text-sm">YOUR AGE SUMMARY</p>
@@ -248,7 +248,7 @@ const HomePage = () => {
 
             <button
               onClick={calculateAge}
-              className="flex items-center justify-center text-white bg-teal-700 hover:bg-teal-700/90 p-3 border rounded-[10px] mt-2"
+              className="flex items-center justify-center text-white bg-teal-600 hover:bg-teal-700/90 p-3 border rounded-[10px] mt-2"
             >
               <CalendarDays className="" size={20} strokeWidth={1.5} />
               <span className="pl-2 text-sm">Calculate Age</span>
@@ -256,9 +256,9 @@ const HomePage = () => {
 
             <button
               onClick={reset}
-              className="flex items-center justify-center hover:bg-gray-100/60 p-3 border rounded-[10px] border-gray-300"
+              className="flex items-center justify-center hover:bg-gray-200/50 p-3 border rounded-[10px] border-gray-300"
             >
-              <CalendarDays className="" size={20} strokeWidth={1.5} />
+              <RotateCcw className="" size={20} strokeWidth={1.5} />
               <span className="pl-2 text-sm">Clear All</span>
             </button>
 
