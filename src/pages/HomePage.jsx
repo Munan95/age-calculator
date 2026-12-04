@@ -27,11 +27,13 @@ const Cake = ({ className = "" }) => {
 };
 
 const HomePage = () => {
-  const [birtday, setBirthday] = useState("");
+  const [birthday, setBirthday] = useState("");
   const [age, setAge] = useState("");
+  const [nextBirthday, setNextBirthday] = useState("");
+  const [daysLeft, setDaysLeft] = useState(null);
 
   const calculateAge = () => {
-    if (birtday === "") {
+    if (birthday === "") {
       toast.error('🦄 Please enter your age!', {
         position: "bottom-right",
         autoClose: 5000,
@@ -47,7 +49,7 @@ const HomePage = () => {
     }
 
     let today = new Date();
-    let birth = new Date(birtday);
+    let birth = new Date(birthday);
     let year = today.getFullYear() - birth.getFullYear();
     let month = today.getMonth() - birth.getMonth();
     let day = today.getDate() - birth.getDate();
@@ -61,6 +63,25 @@ const HomePage = () => {
       month += 12;
     }
     setAge(`${year} Years ${month} months ${day} days`);
+
+    // Get this year's birthday
+    let nextBirthday = new Date(
+      today.getFullYear(),
+      birth.getMonth(),
+      birth.getDate()
+    );
+
+    // If birthday has already passed, use next year
+    if (nextBirthday < today) {
+      nextBirthday.setFullYear(today.getFullYear() + 1);
+    }
+
+    // Calculate remaining days
+    const daysLeft = Math.ceil(
+      (nextBirthday - today) / (1000 * 60 * 60 * 24)
+    );
+    setNextBirthday(nextBirthday);
+    setDaysLeft(daysLeft);
   }
 
   return (
@@ -83,7 +104,7 @@ const HomePage = () => {
               <div className="relative flex items-center">
                 <CalendarDays className="absolute left-3 text-gray-500" size={18} strokeWidth={1.5} />
                 <input
-                  value={birtday}
+                  value={birthday}
                   onChange={(e) => setBirthday(e.target.value)}
                   type="date"
                   className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-3 text-sm text-gray-700 outline-none transition-all focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
@@ -161,15 +182,25 @@ const HomePage = () => {
                 </div>
                 <div className="flex flex-col gap-1">
                   <p className="text-sm font-bold">Your Next Birthday</p>
-                  <p className="text-xs text-slate-700">5 June, 2027</p>
+                  <p className="text-xs text-slate-700">
+                    {new Date(nextBirthday).toLocaleDateString("en-US", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </p>
                 </div>
               </div>
 
               <div className="flex flex-row gap-2 items-center ml-10">
                 <div className="bg-teal-500 p-2 rounded-lg">
-                  <p className="text-sm text-white font-bold">152 days left</p>
+                  <p className="text-sm text-white font-bold">{daysLeft} days left</p>
                 </div>
-                <p className="text-xs text-slate-600">Wednesday</p>
+                <p className="text-xs text-slate-500">
+                  {new Date(nextBirthday).toLocaleDateString("en-US", {
+                    weekday: "long",
+                  })}
+                </p>
               </div>
             </div>
 
